@@ -1,0 +1,23 @@
+{
+  "name": "My Classics Journey",
+  "short_name": "Classics",
+  "description": "Track 40 classic books: full story summaries, daily streaks, reading sessions and trophies.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0c1222",
+  "theme_color": "#0c1222",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Start a reading session", "short_name": "Read now", "url": "./#session", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
