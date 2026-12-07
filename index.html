@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Classics Journey</title>
+<meta name="claude:search" content="A reading tracker for 40 classic books in seven stages, from The Little Prince to War and Peace plus a bonus shelf. A shelf of book spines fills in as you read. Each book has a cover, short overview, free-reading link, status, star rating and private review, and the page suggests what to read next. Similar to a Goodreads shelf or reading challenge log.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ede6;--card:#f7f8f3;--ink:#1b2620;--mute:#5b695f;--line:#d1d9cd;--acc:#1f5c49;--onacc:#fff;--read:#2f7a52;--prog:#b57a1c;--disp:'Fraunces',Georgia,serif;--ui:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1511;--card:#16201a;--ink:#e8efe6;--mute:#98a89d;--line:#25332b;--acc:#7fd1ad;--onacc:#0b1a13;--read:#6fcf9a;--prog:#e0b45a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1511;--card:#16201a;--ink:#e8efe6;--mute:#98a89d;--line:#25332b;--acc:#7fd1ad;--onacc:#0b1a13;--read:#6fcf9a;--prog:#e0b45a;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.55;-webkit-text-size-adjust:100%}
+main{max-width:780px;margin:0 auto;padding:16px 14px 70px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hide{display:none!important}
+.hero{background:radial-gradient(120% 90% at 100% 0%,#2c6b55 0,transparent 55%),linear-gradient(165deg,#173c30,#0b1d16);color:#eaf2ea;border-radius:26px 26px 14px 14px;padding:22px 20px 20px}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{font:800 clamp(1.9rem,7vw,2.8rem)/1.05 var(--disp);margin:0;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font:italic 500 1rem var(--disp);opacity:.8}
+#th{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eaf2ea;font-size:1.1rem}
+.shelf{display:flex;align-items:flex-end;gap:2px;height:104px;margin-top:24px;padding:0 2px;border-bottom:5px solid #6e4d2b;border-radius:0 0 3px 3px}
+.sp{flex:1 1 0;min-width:0;max-width:18px;height:var(--ph);border:0;padding:0;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .6s;animation:grow .9s cubic-bezier(.2,.9,.25,1) backwards calc(var(--k)*28ms + 150ms)}
+.sp.g{margin-left:8px}
+.sp:hover,.sp:focus-visible{transform:translateY(-7px)}
+.sp.s0{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sp.s1{background:#e8c27a;animation:grow .9s cubic-bezier(.2,.9,.25,1) backwards calc(var(--k)*28ms + 150ms),glow 2.2s ease-in-out 1.8s infinite}
+.sp.s2{background:hsl(var(--c) 52% 48%)}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes glow{50%{filter:brightness(1.4)}}
+.big{margin:16px 0 0;font:600 1.5rem/1.2 var(--disp)}
+.lvl{margin:2px 0 0;opacity:.85;font-size:.95rem}.lvl b{color:#e8c27a;font-weight:700}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats span{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:.82rem}
+#cap{min-height:1.6em;margin-top:10px;font-size:.88rem;opacity:.8}
+.sec{font:800 1.35rem/1.2 var(--disp);margin:30px 0 12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);transition:border-color .25s,background .25s}
+.tile:hover{border-color:var(--acc)}
+.tile small{display:block;color:var(--acc);font-weight:700;font-size:.8rem}
+.tile b{display:block;font:700 1rem/1.25 var(--disp);margin:1px 0 2px}
+.tile span{display:block;color:var(--mute);font-size:.82rem;line-height:1.4}
+.done{color:var(--mute);font-style:italic}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+#q{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#sur{background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:.9rem;transition:transform .2s}
+#sur:hover{transform:rotate(-2deg) scale(1.04)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.f{background:none;border:1px solid var(--line);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;min-height:38px;transition:background .2s,color .2s}
+.f.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stage{margin-top:34px}
+.stage h2{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.sb{display:flex;gap:12px;align-items:center;flex:1;min-width:0;background:none;border:0;color:var(--ink);text-align:left;padding:0}
+.sb::after{content:'▾';margin-left:auto;color:var(--mute);transition:transform .3s}
+.stage.c .sb::after{transform:rotate(-90deg)}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--onacc);font:700 .85rem var(--disp)}
+.sx b{display:block;font:800 1.2rem/1.2 var(--disp)}.sx small{display:block;color:var(--mute);font:italic 500 .9rem var(--disp)}
+.sr{flex:none;width:92px;text-align:right;font-weight:700;font-size:.78rem;color:var(--mute)}
+.mb{display:block;height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.mb i{display:block;height:100%;width:0;background:var(--read);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.stage.c .book{display:none}
+.book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;position:relative;transition:border-color .5s,box-shadow .5s}
+.book::before{content:'';position:absolute;left:-1px;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--line);transition:background .4s}
+.book.s1::before{background:var(--prog)}.book.s2::before{background:var(--read)}
+.book.flash{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent)}
+.main{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.info{cursor:pointer;min-width:0}
+.t{font:800 1.15rem/1.25 var(--disp)}.a{color:var(--mute);font:italic 500 .95rem var(--disp);margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chips span{font-weight:600;font-size:.74rem;color:var(--mute);background:var(--bg);border-radius:999px;padding:2px 10px}
+.cover{--cs:10px;font-size:var(--cs);flex:none;width:8.4em;height:12em;border-radius:.3em .7em .7em .3em;padding:1em .8em .9em 1.3em;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(150deg,hsl(var(--h) 42% 34%),hsl(calc(var(--h) + 28) 48% 17%));box-shadow:inset .5em 0 0 rgba(0,0,0,.22),inset .6em 0 0 rgba(255,255,255,.07),.3em .5em 1.2em rgba(0,0,0,.28);transform-origin:left center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.book:hover .cover,.tile:hover .cover{transform:perspective(40em) rotateY(-16deg)}
+.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 40%)}
+.ca{font:italic 500 .85em/1.2 var(--disp);opacity:.85}
+.ct{font:800 1.15em/1.12 var(--disp);overflow-wrap:anywhere;hyphens:auto}
+.orn{display:block;height:.1em;width:55%;background:#e8c27a}
+.ck{position:absolute;right:.5em;top:.5em;width:1.8em;height:1.8em;border-radius:50%;background:#3fa56b;display:none;place-items:center;font:700 1em var(--ui);z-index:1}
+.s2 .ck{display:grid}
+.st{grid-column:1/-1;display:flex;gap:6px}
+.st button{flex:1;font-weight:700;font-size:.82rem;border:1px solid var(--line);background:var(--bg);color:var(--mute);padding:10px;border-radius:10px;transition:background .25s,color .25s,border-color .25s}
+.st button:hover{border-color:var(--acc);color:var(--ink)}
+.st button.on[data-s="0"]{background:var(--line);color:var(--ink)}
+.st button.on[data-s="1"]{background:var(--prog);border-color:var(--prog);color:#fff}
+.st button.on[data-s="2"]{background:var(--read);border-color:var(--read);color:#fff}
+@media(min-width:640px){.main{grid-template-columns:auto 1fr auto}.st{grid-column:auto}.st button{flex:none;padding:9px 14px}}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.book.open .more{grid-template-rows:1fr}
+.mi{overflow:hidden;min-height:0}
+.mp{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ov{margin:0 0 14px;font-size:1rem;line-height:1.65;max-width:62ch}
+.rl{display:inline-block;font-weight:700;font-size:.88rem;color:var(--onacc);background:var(--acc);padding:9px 16px;border-radius:999px;text-decoration:none;transition:transform .2s}
+.rl:hover{transform:translateY(-2px)}
+.stars{margin:12px 0 2px;display:flex;gap:2px}
+.stars button{background:none;border:0;font-size:1.7rem;line-height:1;color:var(--line);padding:2px 3px;transition:transform .18s,color .18s}
+.stars button:hover{transform:scale(1.25) rotate(-8deg)}
+.stars button.on{color:var(--prog)}
+textarea{width:100%;margin-top:8px;min-height:84px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.meta{font-size:.78rem;color:var(--mute);margin-top:6px}
+.tg{display:flex;align-items:center;gap:6px;margin:12px auto 0;background:none;border:0;color:var(--acc);font-weight:700;font-size:.82rem;padding:4px 10px}
+.tg span{transition:transform .35s}.book.open .tg span{transform:rotate(180deg)}
+.tools{margin-top:36px;display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:600;font-size:.85rem}
+.note{font-size:.78rem;color:var(--mute);max-width:62ch}
+#empty{text-align:center;color:var(--mute);font-style:italic;padding:40px 0}
+.cf{position:fixed;z-index:50;pointer-events:none}
+.cf i{position:absolute;width:7px;height:11px;border-radius:2px;animation:pop 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes pop{0%{transform:translate(0,0) rotate(0);opacity:1}55%{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:1}100%{transform:translate(calc(var(--x)*1.2),calc(var(--y) + 170px)) rotate(480deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media print{.tb,.filters,.tools,#th,.tg,.sgrid,.sec.sg{display:none}.stage.c .book{display:block}.more{grid-template-rows:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="hd"><div><h1>My Classics Journey</h1><p class="sub" id="sub"></p></div><button id="th" aria-label="Switch light or dark theme">◐</button></div>
+<div class="shelf" id="shelf" role="group" aria-label="Your shelf: one spine per book"></div>
+<p class="big"><span id="rn">0</span> of <span id="rof"></span> finished</p>
+<p class="lvl" id="lvl"></p>
+<div class="stats" id="stats"></div>
+<div id="cap" aria-live="polite"></div>
+</header>
+<h2 class="sec sg">What to read next</h2>
+<div class="sgrid" id="sg"></div>
+<div class="tb"><input id="q" type="search" placeholder="Search title or author (press /)…" aria-label="Search books"><button id="sur">🎲 Surprise me</button></div>
+<div class="filters" id="filters"></div>
+<div id="list"></div>
+<p id="empty" hidden>No books match. Try a different word or filter.</p>
+<div class="tools">
+<button id="exp">Export notes (.json)</button>
+<button id="imp" type="button">Import backup</button>
+<input type="file" id="file" accept=".json" class="hide">
+</div>
+<p class="note" id="msg" role="status"></p>
+<p class="note">Your progress and reviews stay private on this device and browser, so everyone who opens the link keeps their own list. Use Export to back up or move to another device. Covers are drawn for you, and links lead to free copies: Project Gutenberg for public-domain books, Open Library (free account needed to borrow) for newer ones.</p>
+</main>
+<script>
+const ST=[
+{n:"First Steps",t:"Short, sharp and unforgettable",h:14,b:[
+["The Little Prince","Antoine de Saint-Exupéry","1943",96,"a","A pilot stranded in the desert meets a small prince from another planet. A gentle fable about love, loss and seeing with the heart."],
+["Animal Farm","George Orwell","1945",112,"a","Farm animals overthrow their master and build a society of equals, until the pigs decide some are more equal than others."],
+["Dr Jekyll and Mr Hyde","R. L. Stevenson","1886",96,"43","A respectable doctor’s experiment unleashes his darker self. A fast, chilling study of the double life inside everyone."],
+["White Nights","Fyodor Dostoevsky","1848",80,"s:White Nights","Four nights, a lonely dreamer and a girl waiting for someone else. Dostoevsky at his most tender."],
+["A Christmas Carol","Charles Dickens","1843",104,"46","Three ghosts give the miserly Scrooge a hard look at his past, present and future. Redemption, Victorian style."]]},
+{n:"Gothic and Guilt",t:"Monsters, murderers and bad consciences",h:205,b:[
+["The Picture of Dorian Gray","Oscar Wilde","1890",254,"174","A beautiful young man stays unchanged while his portrait ages with every sin. Wit, vanity and moral rot."],
+["Frankenstein","Mary Shelley","1818",280,"84","A scientist builds life, then abandons it. The creature’s own story asks who the real monster is."],
+["Crime and Punishment","Fyodor Dostoevsky","1866",545,"2554","A poor student kills a pawnbroker to prove he is above morality, then cannot escape his own mind."],
+["The Death of Ivan Ilyich","Leo Tolstoy","1886",86,"s:Ivan Ilych","A successful judge faces a sudden fatal illness and sees that his comfortable life was never really lived."],
+["Notes from Underground","Fyodor Dostoevsky","1864",136,"600","The bitter, brilliant monologue of a man who rejects reason and progress. The seed of modern existential fiction."]]},
+{n:"Hearts and Manners",t:"Love, class and what society costs us",h:335,b:[
+["Pride and Prejudice","Jane Austen","1813",432,"1342","Sharp-tongued Elizabeth Bennet and proud Mr Darcy must get past their own pride and prejudice. The model romantic comedy."],
+["Jane Eyre","Charlotte Brontë","1847",532,"1260","An orphaned governess with a fierce sense of independence falls for her brooding employer and uncovers his secret."],
+["The Great Gatsby","F. Scott Fitzgerald","1925",180,"64317","A mysterious millionaire throws lavish parties for one woman. The American Dream, glittering and hollow."],
+["Wuthering Heights","Emily Brontë","1847",416,"768","A wild, destructive love between Heathcliff and Catherine on the Yorkshire moors poisons two generations."],
+["Anna Karenina","Leo Tolstoy","1878",864,"1399","A married aristocrat’s affair destroys her world while a landowner searches for meaning. Tolstoy’s panorama of love."]]},
+{n:"Power and Systems",t:"Who rules, who obeys, and why",h:150,b:[
+["Nineteen Eighty-Four","George Orwell","1949",328,"a","In a surveillance state that rewrites history, one clerk dares to think freely. The definitive dystopia."],
+["The Prince","Niccolò Machiavelli","1532",140,"1232","A cold manual on how rulers gain and keep power. Shockingly practical and endlessly argued over."],
+["Les Misérables","Victor Hugo","1862",1462,"135","Ex-convict Jean Valjean tries to live honestly while the relentless inspector Javert hunts him across France."],
+["The Trial","Franz Kafka","1925",255,"7849","Josef K. is arrested for a crime nobody will name. Kafka’s nightmare of faceless bureaucracy."],
+["Fathers and Sons","Ivan Turgenev","1862",248,"s:Fathers and Sons","A young nihilist clashes with the older generation in Russia. The first great novel about the generation gap."]]},
+{n:"The Existential Core",t:"Meaning, absurdity and the soul",h:268,b:[
+["The Stranger","Albert Camus","1942",123,"a","Meursault shrugs through his mother’s funeral and a killing on a sunstruck beach. Camus’s cool take on the absurd."],
+["Metamorphosis","Franz Kafka","1915",80,"5200","Gregor Samsa wakes up as a giant insect, and his family’s love turns out to have conditions."],
+["The Brothers Karamazov","Fyodor Dostoevsky","1880",824,"28054","Three brothers, one murdered father, and the biggest questions about God, free will and guilt."],
+["The Sorrows of Young Werther","J. W. von Goethe","1774",160,"2527","An intense young artist’s doomed passion, told in letters. It set the Romantic movement alight."],
+["The Idiot","Fyodor Dostoevsky","1869",656,"2638","A truly good man, Prince Myshkin, enters a corrupt St Petersburg society, and it cannot cope with him."]]},
+{n:"The Giants",t:"Epics that take weeks, and repay it",h:38,b:[
+["The Odyssey","Homer","c. 700 BC",416,"1727","Odysseus spends ten years getting home from Troy, through monsters, gods and temptation. The original adventure."],
+["Macbeth","William Shakespeare","1606",128,"1533","A prophecy, a ruthless wife and a murder start Macbeth’s slide into tyranny. Shakespeare’s shortest tragedy."],
+["The Count of Monte Cristo","Alexandre Dumas","1844",1276,"1184","Betrayed and jailed, Edmond Dantès escapes, grows rich and plans an elaborate revenge. Peak page-turner."],
+["The Lord of the Rings","J. R. R. Tolkien","1954",1178,"a","A small hobbit carries a ring of ultimate power toward the fire that can destroy it. The blueprint of modern fantasy."],
+["War and Peace","Leo Tolstoy","1869",1225,"2600","Napoleon’s invasion of Russia seen through five families. Love, war and history on the biggest canvas ever."]]},
+{n:"Bonus Shelf",t:"Ten more for when you are hungry",h:178,b:[
+["Hamlet","William Shakespeare","1603",160,"1524","A prince is told his father was murdered. Does he act, or think himself into paralysis?"],
+["Dracula","Bram Stoker","1897",418,"345","Letters and diaries trace a count’s arrival in England and the hunt to stop him. The vampire story that defined the genre."],
+["Great Expectations","Charles Dickens","1861",544,"1400","Orphan Pip comes into a mysterious fortune and learns what ambition costs. Dickens at his most mature."],
+["Heart of Darkness","Joseph Conrad","1899",96,"219","A steamboat captain goes up the Congo in search of Kurtz. A short, dense dive into colonialism and the dark inside us."],
+["Moby-Dick","Herman Melville","1851",635,"2701","Captain Ahab’s obsession with a white whale drags a whole crew along. Part adventure, part encyclopedia, part prophecy."],
+["Don Quixote","Miguel de Cervantes","1605",940,"996","A man reads too many chivalry tales and sets out to be a knight. Funny, tender, and the first modern novel."],
+["Meditations","Marcus Aurelius","c. 175",254,"2680","A Roman emperor’s private notes to himself on duty, mortality and staying calm. Stoicism at its most human."],
+["Candide","Voltaire","1759",144,"19942","Optimistic Candide is hit by every catastrophe going. Voltaire’s razor-sharp satire of easy answers."],
+["Siddhartha","Hermann Hesse","1922",152,"2500","A young Indian man leaves everything to find enlightenment and learns it cannot be taught. Quiet and lyrical."],
+["Thus Spoke Zarathustra","Friedrich Nietzsche","1883",352,"1998","Nietzsche’s prophet comes down from the mountain with the Übermensch, eternal recurrence and a dare to live boldly."]]}
+];
+const RN=['I','II','III','IV','V','VI','VII'],LAB=['To read','Reading','Finished'],KEY='classics-tracker-v1';
+const LV=[[0,'Curious Newcomer'],[3,'Page Turner'],[8,'Bookworm'],[15,'Literary Explorer'],[25,'Scholar of the Canon'],[40,'Keeper of the Canon']];
+const $=id=>document.getElementById(id);
+const N=ST.reduce((a,s)=>a+s.b.length,0);
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const get=id=>S[id]||(S[id]={s:0,r:0,n:'',d:'',st:''});
+const each=f=>ST.forEach((s,si)=>s.b.forEach((b,bi)=>f(si+'-'+bi,b,si,bi)));
+const hue=(si,bi)=>ST[si].h+(bi*9)%36,hrs=p=>Math.max(1,Math.round(p/40)),sh=p=>Math.round(30+66*Math.sqrt((p-80)/1382));
+const list=$('list'),fl=$('filters'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let filter=-1,q='',capDef='';
+$('sub').textContent=N+' books, '+ST.length+' stages. Read them, rate them, argue with them.';$('rof').textContent=N;
+function lk(b){const k=b[4],e=encodeURIComponent;
+ if(/^\d+$/.test(k))return['https://www.gutenberg.org/ebooks/'+k,'Read free on Project Gutenberg'];
+ if(k[0]==='s')return['https://www.gutenberg.org/ebooks/search/?query='+e(k.slice(2)),'Find a free copy on Project Gutenberg'];
+ return['https://openlibrary.org/search?q='+e(b[0]+' '+b[1])+'&has_fulltext=true','Borrow free on Open Library']}
+function cov(b,h,cs){const w=b[0].replace(/^The /,''),m=Math.max(...w.split(' ').map(x=>x.length)),f=m>11?.8:m>8?.95:1.15;
+ return '<div class="cover" style="--h:'+h+(cs?';--cs:'+cs+'px':'')+'"><span class="ca">'+b[1].split(' ').pop()+'</span><span class="ct" style="font-size:'+f+'em">'+w+'</span><i class="orn"></i><span class="ck">✓</span></div>'}
+const shelf=$('shelf');let k=0;
+ST.forEach((s,si)=>{
+ const sec=document.createElement('section');sec.className='stage';
+ sec.innerHTML='<h2><button class="sb" aria-expanded="true"><span class="num">'+RN[si]+'</span><span class="sx"><b>'+s.n+'</b><small>'+s.t+'</small></span></button><span class="sr"><span id="pg'+si+'"></span><span class="mb"><i id="pm'+si+'"></i></span></span></h2>';
+ sec.querySelector('.sb').onclick=e=>{const c=sec.classList.toggle('c');e.currentTarget.setAttribute('aria-expanded',!c)};
+ s.b.forEach((b,bi)=>{
+  const id=si+'-'+bi,d=get(id),[u,ul]=lk(b),h=hue(si,bi);
+  const sp=document.createElement('button');sp.className='sp s0'+(bi===0&&si?' g':'');sp.id='sx'+id;
+  sp.style.cssText='--c:'+h+';--ph:'+sh(b[3])+'px;--k:'+(k++);sp.setAttribute('aria-label',b[0]);
+  sp.onmouseenter=sp.onfocus=()=>$('cap').textContent=b[0]+', '+b[1];sp.onmouseleave=sp.onblur=()=>$('cap').textContent=capDef;sp.onclick=()=>jump(id);shelf.appendChild(sp);
+  const el=document.createElement('article');el.className='book';el.id='b'+id;el.dataset.q=(b[0]+' '+b[1]).toLowerCase();
+  el.innerHTML='<div class="main">'+cov(b,h)+'<div class="info"><div class="t">'+b[0]+'</div><div class="a">'+b[1]+'</div><div class="chips"><span>'+b[2]+'</span><span>'+b[3]+' pages</span><span>about '+hrs(b[3])+' h</span></div></div><div class="st" role="group" aria-label="Reading status">'+LAB.map((l,i)=>'<button data-s="'+i+'">'+l+'</button>').join('')+'</div></div>'+
+  '<div class="more"><div class="mi"><div class="mp"><p class="ov">'+b[5]+'</p><a class="rl" href="'+u+'" target="_blank" rel="noopener noreferrer">📖 '+ul+'</a><div class="stars" role="group" aria-label="Rating">'+[1,2,3,4,5].map(n=>'<button data-r="'+n+'" aria-label="'+n+' stars">★</button>').join('')+'</div><textarea placeholder="Your review and thoughts…" aria-label="Your review"></textarea><div class="meta"></div></div></div></div><button class="tg" aria-expanded="false">Overview and notes <span>▾</span></button>';
+  const tg=()=>{const o=el.classList.toggle('open');el.querySelector('.tg').setAttribute('aria-expanded',o)};
+  el.querySelector('.tg').onclick=tg;el.querySelector('.cover').onclick=tg;el.querySelector('.info').onclick=tg;
+  el.querySelectorAll('.st button').forEach(x=>x.onclick=()=>{
+   const v=+x.dataset.s,was=d.s,today=new Date().toLocaleDateString();d.s=v;
+   if(v>=1&&!d.st)d.st=today;if(v===0)d.st='';if(v===2&&!d.d)d.d=today;if(v<2)d.d='';
+   save();paint(id);stats();if(v===2&&was!==2)burst(el.querySelector('.cover'))});
+  el.querySelectorAll('.stars button').forEach(x=>x.onclick=()=>{const v=+x.dataset.r;d.r=d.r===v?0:v;save();paint(id);stats()});
+  const ta=el.querySelector('textarea');ta.value=d.n||'';ta.oninput=e=>{d.n=e.target.value;save()};
+  sec.appendChild(el)});
+ list.appendChild(sec)});
+function paint(id){const d=get(id),el=$('b'+id),x=$('sx'+id);
+ el.classList.remove('s0','s1','s2');el.classList.add('s'+d.s);x.classList.remove('s0','s1','s2');x.classList.add('s'+d.s);
+ el.querySelectorAll('.st button').forEach(x=>x.classList.toggle('on',+x.dataset.s===d.s));
+ el.querySelectorAll('.stars button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=d.r));
+ el.querySelector('.meta').textContent=[d.st?'Started '+d.st:'',d.d?'Finished '+d.d:''].filter(Boolean).join(', ');
+ el.classList.toggle('hide',(filter>=0&&d.s!==filter)||(q&&!el.dataset.q.includes(q)))}
+const paintAll=()=>each(id=>paint(id));
+function stats(){
+ const c=[0,0,0],rd=[];let pg=0,left=0,rs=0,rc=0;
+ each((id,b)=>{const s=get(id).s;c[s]++;if(s===2)pg+=b[3];else left+=b[3];if(s===1)rd.push(b[0]);const r=get(id).r;if(s===2&&r){rs+=r;rc++}});
+ ST.forEach((s,si)=>{const f=s.b.filter((_,bi)=>get(si+'-'+bi).s===2).length;
+  $('pg'+si).textContent=f===s.b.length?'★ Complete':f+' of '+s.b.length;$('pm'+si).style.width=f/s.b.length*100+'%'});
+ $('rn').textContent=c[2];
+ let li=0;LV.forEach((l,i)=>{if(c[2]>=l[0])li=i});const nx=LV[li+1];
+ $('lvl').innerHTML='<b>'+LV[li][1]+'</b>'+(nx?', '+(nx[0]-c[2])+' more to reach '+nx[1]:', you have reached the top');
+ $('stats').innerHTML='<span>'+c[1]+' reading</span><span>'+c[0]+' to read</span><span>'+pg.toLocaleString()+' pages finished</span><span>about '+Math.round(left/40)+' h of reading left</span>'+(rc?'<span>★ '+(rs/rc).toFixed(1)+' average</span>':'');
+ capDef=rd.length?'Reading now: '+rd.join(', '):'Tap any spine to jump to that book. Taller spines are longer books.';$('cap').textContent=capDef;
+ [...fl.children].forEach((x,i)=>x.textContent=(i?LAB[i-1]:'All')+' '+(i?c[i-1]:N));
+ const secs=[...list.children];secs.forEach(sec=>sec.classList.toggle('hide',!sec.querySelector('.book:not(.hide)')));
+ $('empty').hidden=!secs.every(s=>s.classList.contains('hide'));
+ sugg()}
+function sugg(){
+ const L=[];each((id,b,si)=>L.push({id,b,si,s:get(id).s}));
+ const used=new Set(),out=[],tr=L.filter(x=>x.s===0),rd=L.filter(x=>x.s===1);
+ const add=(lab,x,why)=>{if(x&&!used.has(x.id)){used.add(x.id);out.push([lab,x,why])}};
+ add('Keep going',rd[0],'You have already started this one. Finishing beats starting.');
+ if(tr[0])add('Next on your path',tr[0],'Next in line in “'+ST[tr[0].si].n+'”.');
+ const srt=f=>[...tr].sort(f).find(x=>!used.has(x.id));
+ const a=srt((x,y)=>x.b[3]-y.b[3]);if(a)add('Quick win',a,'Shortest book left, about '+hrs(a.b[3])+' hours.');
+ const z=srt((x,y)=>y.b[3]-x.b[3]);if(z)add('Epic challenge',z,'Your longest unread book. Take it on once you have momentum.');
+ $('sg').innerHTML=out.length?'':'<p class="done">You have finished every book on the list. Re-read your favourite, then build your next shelf.</p>';
+ out.forEach(([lab,x,why])=>{const t=document.createElement('button');t.className='tile';
+  t.innerHTML=cov(x.b,hue(x.si,+x.id.split('-')[1]),5.4)+'<div><small>'+lab+'</small><b>'+x.b[0]+'</b><span>'+why+'</span></div>';
+  t.onclick=()=>jump(x.id);$('sg').appendChild(t)})}
+function jump(id){
+ filter=-1;q='';$('q').value='';[...fl.children].forEach((x,j)=>x.classList.toggle('on',j===0));paintAll();stats();
+ const el=$('b'+id);el.closest('.stage').classList.remove('c');el.classList.add('open');
+ el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}
+function burst(el){
+ el.animate([{transform:'scale(1)'},{transform:'scale(1.18) rotate(-5deg)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+ if(reduce)return;const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='cf';
+ b.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/3)+'px';
+ for(let i=0;i<26;i++){const p=document.createElement('i');p.style.cssText='--x:'+(Math.random()*240-120)+'px;--y:'+(-60-Math.random()*130)+'px;background:hsl('+(Math.random()*360|0)+' 80% 58%)';b.appendChild(p)}
+ document.body.appendChild(b);setTimeout(()=>b.remove(),1400)}
+['All',...LAB].forEach((l,i)=>{const b=document.createElement('button');b.className='f'+(i===0?' on':'');
+ b.onclick=()=>{filter=i-1;[...fl.children].forEach((x,j)=>x.classList.toggle('on',j===i));paintAll();stats()};fl.appendChild(b)});
+$('q').oninput=e=>{q=e.target.value.trim().toLowerCase();if(q)[...list.children].forEach(x=>x.classList.remove('c'));paintAll();stats()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
+$('sur').onclick=()=>{const L=[];each(id=>L.push([id,get(id).s]));
+ let p=L.filter(x=>x[1]===0);if(!p.length)p=L.filter(x=>x[1]===1);if(!p.length)p=L;jump(p[Math.random()*p.length|0][0])};
+paintAll();stats();
+const root=document.documentElement;
+try{const t=localStorage.getItem('classics-theme');if(t)root.dataset.theme=t}catch(e){}
+$('th').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';
+ root.dataset.theme=n;try{localStorage.setItem('classics-theme',n)}catch(e){}};
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='classics-notes.json';a.click()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object')throw 0;S=o;save();location.reload()}catch(x){$('msg').textContent='Could not read that file. Pick a backup exported from this page.'}};r.readAsText(f)};
+</script>
+</body>
+</html>
